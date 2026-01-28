@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KWASU Digital Clearance System - Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: none;
+            padding: 50px 80px;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Title Slide */
+        .slide.title-slide {
+            text-align: center;
+            align-items: center;
+            background: #1a5d1a;
+            color: white;
+        }
+
+        .slide.title-slide .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .slide.title-slide h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .slide.title-slide p {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.95);
+            max-width: 800px;
+        }
+
+        /* Content Slides */
+        .slide h2 {
+            font-size: 2.4rem;
+            color: #1a5d1a;
+            margin-bottom: 35px;
+        }
+
+        .slide ul,
+        .slide ol {
+            font-size: 1.35rem;
+            line-height: 1.9;
+            margin-left: 40px;
+        }
+
+        .slide ul li,
+        .slide ol li {
+            margin-bottom: 12px;
+        }
+
+        .slide p {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .slide .columns {
+            display: flex;
+            gap: 60px;
+        }
+
+        .slide .columns ul {
+            flex: 1;
+        }
+
+        .slide .highlight {
+            background: #e8f5e9;
+            padding: 20px 30px;
+            border-left: 5px solid #1a5d1a;
+            margin: 20px 0;
+            font-size: 1.2rem;
+        }
+
+        /* Section Slide */
+        .slide.section-slide {
+            text-align: center;
+            align-items: center;
+            background: #2e7d32;
+            color: white;
+        }
+
+        .slide.section-slide h2 {
+            color: white;
+            font-size: 3rem;
+            border: none;
+        }
+
+        /* End Slide */
+        .slide.end-slide {
+            text-align: center;
+            align-items: center;
+            background: #1a5d1a;
+            color: white;
+        }
+
+        .slide.end-slide h2 {
+            color: white;
+            font-size: 3.5rem;
+            margin-bottom: 40px;
+        }
+
+        .slide.end-slide p {
+            color: white;
+            font-size: 1.6rem;
+            opacity: 0.95;
+        }
+
+        .slide.end-slide .team {
+            margin-top: 50px;
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        /* Navigation */
+        .nav-controls {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid #1a5d1a;
+            background: white;
+            color: #1a5d1a;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: #1a5d1a;
+            color: white;
+        }
+
+        .nav-btn:disabled {
+            border-color: #ccc;
+            color: #ccc;
+            cursor: not-allowed;
+            background: white;
+        }
+
+        .slide-counter {
+            font-size: 0.95rem;
+            color: #666;
+            padding: 8px 14px;
+            background: white;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Slide 1: Title -->
+    <div class="slide title-slide active">
+        <div class="subtitle">Final Year Project 2025</div>
+        <h1>KWASU Digital Clearance<br>& Approval System</h1>
+        <p>A web-based solution to automate the student clearance process at Kwara State University</p>
+    </div>
+
+    <!-- Slide 2: Why This Project? -->
+    <div class="slide">
+        <h2>Why Is This System Necessary?</h2>
+        <ul>
+            <li>Manual clearance process is <strong>slow and stressful</strong></li>
+            <li>Students queue for days at multiple offices</li>
+            <li>Physical files get <strong>lost or misplaced</strong></li>
+            <li>No way to <strong>track clearance status</strong></li>
+            <li>Students travel to campus multiple times just to follow up</li>
+        </ul>
+        <div class="highlight">
+            <strong>Our goal:</strong> Digitize the entire clearance process to save time and eliminate frustration.
+        </div>
+    </div>
+
+    <!-- Slide 3: Current Challenges -->
+    <div class="slide">
+        <h2>Current Challenges in KWASU</h2>
+        <ul>
+            <li>Clearance can take <strong>weeks</strong> instead of days</li>
+            <li>Students visit campus 5-10 times during clearance</li>
+            <li>Officers have no centralized system to manage requests</li>
+            <li>No transparency — students don't know their status</li>
+            <li>Registry cannot verify if all units actually approved</li>
+        </ul>
+    </div>
+
+    <!-- Slide 4: Our Solution -->
+    <div class="slide">
+        <h2>Our Solution</h2>
+        <p>We built a <strong>web-based clearance system</strong> that connects everyone:</p>
+        <ul>
+            <li><strong>Students</strong> — Apply online, track status in real-time</li>
+            <li><strong>Officers</strong> — Review and approve from their dashboard</li>
+            <li><strong>Admins</strong> — Manage users, configure settings, view analytics</li>
+        </ul>
+        <div class="highlight">
+            All approvals happen digitally. No physical files. No queues.
+        </div>
+    </div>
+
+    <!-- Slide 5: How It Works -->
+    <div class="slide">
+        <h2>How The System Works</h2>
+        <ol>
+            <li>Student <strong>registers</strong> with matric number, email, department</li>
+            <li>Student <strong>logs in</strong> and clicks "Initiate Clearance"</li>
+            <li>System <strong>auto-creates</strong> clearance tasks for all 7 units</li>
+            <li>Each <strong>unit officer</strong> reviews and approves/rejects</li>
+            <li><strong>Registry unlocks</strong> when all other units approve</li>
+            <li>Registry gives <strong>final approval</strong> → Clearance complete!</li>
+        </ol>
+    </div>
+
+    <!-- Slide 6: Clearance Units -->
+    <div class="slide">
+        <h2>Who Approves The Student?</h2>
+        <p>7 clearance units must approve (in any order except Registry):</p>
+        <div class="columns">
+            <ul>
+                <li>Library</li>
+                <li>Bursary</li>
+                <li>Department</li>
+                <li>Faculty</li>
+            </ul>
+            <ul>
+                <li>SIWES Coordinator</li>
+                <li>Hostel</li>
+                <li><strong>Registry (Final)</strong></li>
+            </ul>
+        </div>
+        <div class="highlight">
+            <strong>Registry can only approve after all other units approve.</strong>
+        </div>
+    </div>
+
+    <!-- Slide 7: Final Year Detection -->
+    <div class="slide">
+        <h2>How Do We Know Who Is Final Year?</h2>
+        <p>We use <strong>Expected Graduation Session</strong>, not level:</p>
+        <ul>
+            <li>System compares student's expected graduation session with current session</li>
+            <li>Handles <strong>4-year, 5-year, and 6-year</strong> programs correctly</li>
+            <li>Works for <strong>Direct Entry</strong> and <strong>Transfer</strong> students</li>
+            <li>Admin sets the expected graduation session when creating student</li>
+        </ul>
+        <div class="highlight">
+            <strong>Example:</strong> If current session is 2024/2025 and student's expected graduation is 2024/2025 →
+            Final year ✓
+        </div>
+    </div>
+
+    <!-- Slide 8: SIWES Handling -->
+    <div class="slide">
+        <h2>How Is SIWES Handled?</h2>
+        <ul>
+            <li>SIWES clearance is <strong>separate</strong> from final year clearance</li>
+            <li>Only departments that require SIWES show the SIWES unit</li>
+            <li>SIWES Coordinator approves separately</li>
+            <li>Same workflow and approval logic applies</li>
+        </ul>
+        <div class="highlight">
+            System automatically determines if a department requires SIWES based on configuration.
+        </div>
+    </div>
+
+    <!-- Slide 9: Security & Control -->
+    <div class="slide">
+        <h2>Can A Student Approve Themselves?</h2>
+        <p><strong>No.</strong> The system has strict role-based access control:</p>
+        <ul>
+            <li>Students can <strong>only view</strong> their status</li>
+            <li>Only <strong>officers</strong> assigned to a unit can approve</li>
+            <li>Officers can only approve students in <strong>their unit</strong></li>
+            <li>All actions are <strong>logged</strong> with timestamp and user ID</li>
+        </ul>
+        <div class="highlight">
+            <strong>No student self-approval. No bypassing. Full accountability.</strong>
+        </div>
+    </div>
+
+    <!-- Slide 10: Fraud Prevention -->
+    <div class="slide">
+        <h2>Can Someone Fake Clearance?</h2>
+        <p><strong>No.</strong> Multiple safeguards prevent fraud:</p>
+        <ul>
+            <li>Each unit <strong>must individually approve</strong></li>
+            <li>Registry is the <strong>final gate</strong> — only unlocks after all others</li>
+            <li><strong>Audit logs</strong> track every action</li>
+            <li>Password hashing and JWT authentication</li>
+            <li>reCAPTCHA prevents bot attacks</li>
+        </ul>
+    </div>
+
+    <!-- Slide 11: Security Features -->
+    <div class="slide">
+        <h2>Security Features</h2>
+        <div class="columns">
+            <ul>
+                <li>Password hashing (bcrypt)</li>
+                <li>JWT token authentication</li>
+                <li>Role-based access control</li>
+                <li>Session management</li>
+            </ul>
+            <ul>
+                <li>Audit logs for all actions</li>
+                <li>reCAPTCHA protection</li>
+                <li>Input validation (Zod)</li>
+                <li>Secure cookies (httpOnly)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Slide 12: Technology Stack -->
+    <div class="slide">
+        <h2>Technology We Used</h2>
+        <div class="columns">
+            <ul>
+                <li><strong>Frontend:</strong> Next.js 16 + React 19</li>
+                <li><strong>Backend:</strong> Next.js API Routes</li>
+                <li><strong>Database:</strong> Neon Postgres</li>
+                <li><strong>Auth:</strong> JWT + bcrypt</li>
+            </ul>
+            <ul>
+                <li><strong>Email:</strong> Nodemailer</li>
+                <li><strong>Validation:</strong> Zod Schema</li>
+                <li><strong>Hosting:</strong> Vercel</li>
+                <li><strong>Security:</strong> reCAPTCHA</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Slide 13: Scalability -->
+    <div class="slide">
+        <h2>Can This Work For The Whole School?</h2>
+        <p><strong>Yes.</strong> The system is designed to scale:</p>
+        <ul>
+            <li>Configurable per department and faculty</li>
+            <li>Multiple officers can be assigned to each unit</li>
+            <li>Cloud-hosted (Vercel + Neon) — handles many users</li>
+            <li>Can be extended for multiple campuses</li>
+        </ul>
+    </div>
+
+    <!-- Slide 14: Limitations -->
+    <div class="slide">
+        <h2>Limitations & Assumptions</h2>
+        <ul>
+            <li>Requires <strong>internet connection</strong> to use</li>
+            <li>Students need access to email for notifications</li>
+            <li>Payment verification is <strong>not yet integrated</strong> (future work)</li>
+            <li>Assumes officers are trained to use the system</li>
+        </ul>
+        <div class="highlight">
+            Offline backup procedures can be added in future versions.
+        </div>
+    </div>
+
+    <!-- Slide 15: Demo Flow -->
+    <div class="slide">
+        <h2>Demo Flow</h2>
+        <ol>
+            <li>Student registration with matric number</li>
+            <li>Student login & dashboard overview</li>
+            <li>Apply for Final Year clearance</li>
+            <li>Officer login → view pending requests → approve</li>
+            <li>Registry final approval</li>
+            <li>Admin dashboard & analytics</li>
+            <li>Clearance completion & certificate</li>
+        </ol>
+    </div>
+
+    <!-- Slide 16: Challenges -->
+    <div class="slide">
+        <h2>Challenges We Faced</h2>
+        <ul>
+            <li><strong>Complex Workflow:</strong> Managing 7 units with dependencies</li>
+            <li><strong>Role Permissions:</strong> Ensuring proper access control</li>
+            <li><strong>Final Year Logic:</strong> Handling different program durations</li>
+            <li><strong>Direct Entry/Transfer:</strong> Special cases for eligibility</li>
+            <li><strong>Security:</strong> Preventing unauthorized access and fraud</li>
+        </ul>
+    </div>
+
+    <!-- Slide 17: Future Improvements -->
+    <div class="slide">
+        <h2>Future Improvements</h2>
+        <ul>
+            <li><strong>Payment Integration:</strong> Auto-verify school fees</li>
+            <li><strong>Mobile App:</strong> React Native for on-the-go tracking</li>
+            <li><strong>SMS Alerts:</strong> Notifications via SMS</li>
+            <li><strong>QR Certificates:</strong> Verifiable PDF certificates</li>
+            <li><strong>Bulk Upload:</strong> Import student data from CSV</li>
+        </ul>
+    </div>
+
+    <!-- Slide 18: Key Q&A Summary -->
+    <div class="slide">
+        <h2>Key Questions & Answers</h2>
+        <ul>
+            <li><strong>How is final year detected?</strong> → Expected graduation session</li>
+            <li><strong>Who approves students?</strong> → 7 units, Registry is final</li>
+            <li><strong>Can students approve themselves?</strong> → No, only officers</li>
+            <li><strong>How is Direct Entry handled?</strong> → Admin sets expected graduation</li>
+            <li><strong>How is SIWES handled?</strong> → Separate workflow, department-based</li>
+            <li><strong>Can someone fake clearance?</strong> → No, all units must approve</li>
+        </ul>
+    </div>
+
+    <!-- Slide 19: Thank You -->
+    <div class="slide end-slide">
+        <h2>Thank You!</h2>
+        <p>We built this system to solve a real problem.<br>No more queues. No more lost files. No more stress.</p>
+        <div class="team">Developed by the KWASU Clearance Team</div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">←</button>
+        <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">19</span></span>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">→</button>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) slide.classList.add('active');
+            });
+            document.getElementById('currentSlide').textContent = index + 1;
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+            showSlide(currentSlide);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            }
+        });
+
+        showSlide(0);
+    </script>
+
+</body>
+
+</html>
